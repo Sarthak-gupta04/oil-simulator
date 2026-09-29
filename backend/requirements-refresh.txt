@@ -1,0 +1,5 @@
+-r requirements.txt
+pandas>=2,<4
+openpyxl>=3,<4
+xlrd>=2,<3
+global-land-mask>=1,<2

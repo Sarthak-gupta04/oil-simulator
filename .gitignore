@@ -6,6 +6,7 @@ __pycache__/
 *.pyd
 .env
 .pytest_cache/
+backend/source_files/
 
 # Node / React
 node_modules/

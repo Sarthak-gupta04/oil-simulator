@@ -1,0 +1,8 @@
+{
+  "wti": "https://www.eia.gov/dnav/pet/hist/RWTCD.htm",
+  "brent": "https://www.eia.gov/dnav/pet/hist/RBRTED.htm",
+  "balance": "https://www.eia.gov/outlooks/steo/archives/sep26_base.xlsx",
+  "rigs": "https://rigcount.bakerhughes.com/static-files/fc134c86-069f-4d05-bdc7-8f226faab263",
+  "jodi": "https://www.jodidata.org/oil/database/data-downloads.aspx",
+  "fields": "https://globalenergymonitor.org/projects/global-oil-gas-extraction-tracker/"
+}
