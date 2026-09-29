@@ -1,10 +1,15 @@
 import React, { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import snapshot from './data/market_snapshot.json';
 import fields from './data/globe_fields.json';
+import ScenarioLab from './ScenarioLab';
+import { scenarioPrice } from './scenarioMath';
+import PriceHistory from './PriceHistory';
+import WeeklyPulse from './WeeklyPulse';
 
 const Globe = lazy(() => import('react-globe.gl'));
 const API = import.meta.env.VITE_API_URL || 'https://oil-simulator.onrender.com';
 const money = value => `$${Number(value).toFixed(2)}`;
+const DEFAULT_SCENARIOS = { A: { demand: 1, deepwater: 0 }, B: { demand: 0, deepwater: 1 } };
 const clean = value => String(value ?? '').replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
 
 function useWidth(ref) {
@@ -25,8 +30,7 @@ function MarketCard({ title, value, detail, className = '' }) {
 export default function Dashboard() {
   const [market, setMarket] = useState(snapshot);
   const [sourceState, setSourceState] = useState('Bundled snapshot');
-  const [demand, setDemand] = useState(0);
-  const [deepwater, setDeepwater] = useState(0);
+  const [scenarios, setScenarios] = useState(DEFAULT_SCENARIOS);
   const globeBox = useRef(null);
   const globeWidth = useWidth(globeBox);
 
@@ -36,7 +40,7 @@ export default function Dashboard() {
     fetch(`${API}/api/market`, { signal: controller.signal })
       .then(response => { if (!response.ok) throw new Error('API unavailable'); return response.json(); })
       .then(data => {
-        if (data?.wti?.date && data.wti.date >= snapshot.wti.date) {
+        if (data?.wti?.date && data.wti.date >= snapshot.wti.date && data.weekly && data.wti_history?.length > 100 && data.brent_history?.length > 100) {
           setMarket(data);
           setSourceState('API snapshot');
         }
@@ -46,8 +50,8 @@ export default function Dashboard() {
     return () => { clearTimeout(timer); controller.abort(); };
   }, []);
 
-  const scenarioChange = 5 * (demand - deepwater);
-  const scenarioPrice = Math.max(0, market.wti.usd_per_barrel + scenarioChange);
+  const updateScenario = (id, key, value) => setScenarios(current => ({ ...current, [id]: { ...current[id], [key]: value } }));
+  const resetScenarios = () => setScenarios(DEFAULT_SCENARIOS);
   const fieldVintage = snapshot.field_vintage;
   const color = status => /^operating$/i.test(status) ? '#34d399' : /development|discovered|exploration/i.test(status) ? '#fbbf24' : '#64748b';
 
@@ -72,23 +76,18 @@ export default function Dashboard() {
       <section className="market-grid" aria-label="Oil market metrics">
         <MarketCard title="Observed WTI" value={money(market.wti.usd_per_barrel)} detail={`USD/barrel · ${market.wti.date}`} />
         <MarketCard title="Observed Brent" value={money(market.brent.usd_per_barrel)} detail={`USD/barrel · ${market.brent.date}`} />
-        <MarketCard title="Scenario WTI" value={money(scenarioPrice)} detail={`${scenarioChange >= 0 ? '+' : ''}${money(scenarioChange)} vs observed · illustrative`} className="scenario-card" />
-        <MarketCard title="World oil demand" value={`${market.balance.demand_mbd.toFixed(1)} mb/d`} detail={`EIA estimate · ${market.balance.month}`} />
+        <MarketCard title="Scenario A" value={money(scenarioPrice(market.wti.usd_per_barrel, scenarios.A))} detail="Illustrative · edit below" className="scenario-card" />
+        <MarketCard title="Scenario B" value={money(scenarioPrice(market.wti.usd_per_barrel, scenarios.B))} detail="Illustrative · edit below" className="scenario-card" />
       </section>
 
       <section className="lower-grid">
         <div className="map-spacer" aria-hidden="true" />
-        <aside className="control-panel">
-          <div className="panel-header"><p className="eyebrow">WHAT IF</p><h2>Change the market balance</h2></div>
-          <label htmlFor="demand">Demand change <strong>{demand > 0 ? '+' : ''}{demand.toFixed(1)} mb/d</strong></label>
-          <input id="demand" type="range" min="-2" max="2" step="0.1" value={demand} onChange={event => setDemand(Number(event.target.value))} />
-          <p className="helper">A change relative to current world demand; not an observed change.</p>
-          <label htmlFor="deepwater">Extra deepwater supply <strong>+{deepwater.toFixed(1)} mb/d</strong></label>
-          <input id="deepwater" type="range" min="0" max="2" step="0.1" value={deepwater} onChange={event => setDeepwater(Number(event.target.value))} />
-          <p className="helper">Enter an assumed new supply volume. The field map does not imply these projects are approved or producing.</p>
-          <div className="assumption"><strong>How the scenario is calculated</strong><p>Observed WTI + $5 for each 1 mb/d of added demand, minus $5 for each 1 mb/d of added supply. This teaching assumption is not a forecast or a fitted model.</p></div>
-          <button className="reset-button" type="button" onClick={() => { setDemand(0); setDeepwater(0); }}>Reset scenario</button>
-        </aside>
+        <ScenarioLab scenarios={scenarios} observedWti={market.wti.usd_per_barrel} onChange={updateScenario} onReset={resetScenarios} />
+      </section>
+
+      <section className="insights-grid" aria-label="Market history and weekly indicators">
+        <PriceHistory wtiHistory={market.wti_history} brentHistory={market.brent_history} sources={market.sources} />
+        <WeeklyPulse weekly={market.weekly} sources={market.sources} />
       </section>
 
       <section className="context-strip" aria-label="Other data context">

@@ -1,6 +1,8 @@
 {
   "wti": "https://www.eia.gov/dnav/pet/hist/RWTCD.htm",
   "brent": "https://www.eia.gov/dnav/pet/hist/RBRTED.htm",
+  "weekly_stocks": "https://ir.eia.gov/wpsr/psw00.json",
+  "weekly_balance": "https://ir.eia.gov/wpsr/table1.csv",
   "balance": "https://www.eia.gov/outlooks/steo/archives/sep26_base.xlsx",
   "rigs": "https://rigcount.bakerhughes.com/static-files/fc134c86-069f-4d05-bdc7-8f226faab263",
   "jodi": "https://www.jodidata.org/oil/database/data-downloads.aspx",

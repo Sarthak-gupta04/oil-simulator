@@ -6,6 +6,7 @@ excluded from Git; market_snapshot.json and globe_fields.json are published.
 import csv
 import json
 from collections import defaultdict
+from datetime import datetime, timedelta
 from pathlib import Path
 
 import pandas as pd
@@ -27,7 +28,48 @@ def spot(filename):
             values.append({"date": day.strftime("%Y-%m-%d"), "usd_per_barrel": round(float(price), 2)})
     if not values:
         raise ValueError(f"No spot prices in {filename}")
-    return values[-1], values[-90:]
+    cutoff = (datetime.fromisoformat(values[-1]["date"]) - timedelta(days=366 * 5)).date().isoformat()
+    return values[-1], [item for item in values if item["date"] >= cutoff]
+
+
+def weekly_pulse():
+    stocks = json.loads((SOURCES / "eia_weekly_stocks.json").read_text(encoding="utf-8"))
+    meta = stocks["metadata"]
+    series = [item for item in stocks["data"]["U.S."]["time_series"] if item["value"] is not None]
+    if len(series) < 2:
+        raise ValueError("EIA weekly stocks history needs two observations")
+    current, previous = series[-1], series[-2]
+    if current["date"] != meta["time_period"]["end_date"]:
+        raise ValueError("EIA stock observation date does not match metadata")
+
+    with (SOURCES / "eia_weekly_table1.csv").open(newline="", encoding="cp1252") as stream:
+        rows = list(csv.reader(stream))
+    supply_header = next((row for row in rows if len(row) > 3 and row[:2] == ["STUB_1", "STUB_2"]), None)
+    if not supply_header:
+        raise ValueError("EIA weekly balance sheet supply header not found")
+    week_ending = datetime.strptime(supply_header[2], "%m/%d/%y").date().isoformat()
+    if week_ending != current["date"]:
+        raise ValueError("EIA weekly stocks and balance sheet have different week endings")
+
+    def supply(label):
+        match = next((row for row in rows if len(row) > 3 and label in row[1]), None)
+        if not match:
+            raise ValueError(f"EIA weekly balance sheet missing {label}")
+        now = float(match[2].replace(",", ""))
+        prior = float(match[3].replace(",", ""))
+        return {"value_mbd": round(now / 1000, 3), "change_kbd": round(now - prior)}
+
+    return {
+        "week_ending": week_ending,
+        "release_date": meta["release_date"],
+        "coverage": "United States",
+        "commercial_crude_stocks": {
+            "value_mmbbl": round(current["value"] / 1000, 1),
+            "change_mmbbl": round((current["value"] - previous["value"]) / 1000, 1),
+        },
+        "domestic_production": supply("Domestic Production"),
+        "refinery_inputs": supply("Crude Oil Input to Refineries"),
+    }
 
 
 def steo():
@@ -88,7 +130,7 @@ def main():
     snapshot = {
         "wti": wti, "brent": brent, "wti_history": wti_history,
         "brent_history": brent_history, "balance": steo(),
-        "rigs": baker(), "jodi": jodi(),
+        "rigs": baker(), "jodi": jodi(), "weekly": weekly_pulse(),
         "sources": MANIFEST,
         "field_vintage": json.loads((BASE / "field_meta.json").read_text(encoding="utf-8"))["vintage"],
     }
