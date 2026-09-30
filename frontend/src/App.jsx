@@ -1,17 +1,22 @@
-import React from 'react';
-import { Routes, Route } from 'react-router-dom';
-import Dashboard from './Dashboard';
-import Presentation from './Presentation';
+import React, { lazy, Suspense } from 'react';
+import { Routes, Route, Navigate } from 'react-router-dom';
 import Navbar from './Navbar';
+const Dashboard = lazy(() => import('./Dashboard'));
+const Presentation = lazy(() => import('./Presentation'));
+const Deepwater = lazy(() => import('./Deepwater'));
+const DemandTransition = lazy(() => import('./DemandTransition'));
 
 function App() {
   return (
     <div className="app-shell">
       <Navbar />
-        <Routes>
+        <Suspense fallback={<main className="route-fallback">Loading page…</main>}><Routes>
           <Route path="/" element={<Dashboard />} />
+          <Route path="/deepwater" element={<Navigate to="/seabed-mining" replace />} />
+          <Route path="/seabed-mining" element={<Deepwater />} />
+          <Route path="/demand" element={<DemandTransition />} />
           <Route path="/explain" element={<Presentation />} />
-        </Routes>
+        </Routes></Suspense>
     </div>
   );
 }

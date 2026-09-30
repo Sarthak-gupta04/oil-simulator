@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
 import { activeSupply, scenarioPrice } from './scenarioMath';
 
-function shareUrl({ scenarios, dollarsPerMbd, fieldId, routeId, stormId, stormStep, timeline, shipping, replayDate, replayScenarioId }) {
+function shareUrl({ scenarios, dollarsPerMbd, fieldId, routeId, stormId, stormStep, timeline, shipping, replayDate, replayScenarioId, mapLayer }) {
   const params = new URLSearchParams({ v: '1', ad: scenarios.A.demand, as: scenarios.A.deepwater, al: scenarios.A.shippingLoss || 0,
     bd: scenarios.B.demand, bs: scenarios.B.deepwater, bl: scenarios.B.shippingLoss || 0, rate: dollarsPerMbd,
-    field: fieldId, route: routeId, storm: stormId, step: stormStep,
+    field: fieldId, route: routeId, storm: stormId, step: stormStep, layer: mapLayer,
     target: timeline.target, start: timeline.startYear, ramp: timeline.rampYears, view: timeline.viewYear,
     delay: shipping.delayedPercent, unavailable: shipping.unavailable,
     replay: replayDate || '', replayScenario: replayScenarioId });
@@ -27,6 +27,7 @@ function buildCsv(state, market, field, route, storm, stormPoint) {
       add(`scenario ${id}`, 'illustrative WTI', scenarioPrice(market.wti.usd_per_barrel, scenario, state.dollarsPerMbd).toFixed(2), 'USD/barrel', market.wti.date, 'illustrative calculation');
     }
     add('context', 'selected field', field.name, field.country, market.field_vintage, market.sources.fields);
+    add('context', 'map layer', state.mapLayer === 'wells' ? 'Global extraction fields and India recorded wells' : 'Global extraction fields', '', state.mapLayer === 'wells' ? `${market.field_vintage}; 2020` : market.field_vintage, state.mapLayer === 'wells' ? `${market.sources.fields}; https://vedas.sac.gov.in/energymap/view/powergis.jsp` : market.sources.fields);
     add('timeline assumption', 'target addition', state.timeline.target, 'mb/d', '', 'user setting');
     add('timeline assumption', 'first production year', state.timeline.startYear, 'year', '', 'user setting');
     add('timeline assumption', 'ramp length', state.timeline.rampYears, 'years', '', 'user setting');

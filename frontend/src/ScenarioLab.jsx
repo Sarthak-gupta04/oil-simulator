@@ -13,7 +13,7 @@ function ScenarioCard({ id, scenario, observedWti, dollarsPerMbd, onChange }) {
       <div className="scenario-price"><strong>{money(price)}</strong><small>{signedMoney(change)} vs observed WTI</small></div>
     </div>
     <label htmlFor={`demand-${id}`}>Demand change <strong>{scenario.demand > 0 ? '+' : ''}{scenario.demand.toFixed(1)} mb/d</strong></label>
-    <input id={`demand-${id}`} type="range" min="-2" max="2" step="0.1" value={scenario.demand}
+    <input id={`demand-${id}`} type="range" min="-7" max="7" step="0.1" value={scenario.demand}
       onChange={event => onChange(id, 'demand', Number(event.target.value))} />
     <label htmlFor={`deepwater-${id}`}>Extra deepwater supply <strong>+{scenario.deepwater.toFixed(1)} mb/d</strong></label>
     <input id={`deepwater-${id}`} type="range" min="0" max="2" step="0.1" value={scenario.deepwater}
