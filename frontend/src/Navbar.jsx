@@ -9,6 +9,7 @@ export default function Navbar() {
       <NavLink to="/" end className={({ isActive }) => isActive ? 'active' : ''}>Market</NavLink>
       <NavLink to="/seabed-mining" className={({ isActive }) => isActive ? 'active' : ''}>Deep-sea mining</NavLink>
       <NavLink to="/demand" className={({ isActive }) => isActive ? 'active' : ''}>Future demand</NavLink>
+      <NavLink to="/shipping" className={({ isActive }) => isActive ? 'active' : ''}>Shipping</NavLink>
       <NavLink to="/explain" className={({ isActive }) => isActive ? 'active' : ''}>How it works</NavLink>
     </div>
   </nav>;

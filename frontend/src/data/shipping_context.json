@@ -1,0 +1,13 @@
+{
+  "checked": "2026-10-04",
+  "publication": "2026-03-03",
+  "routes": {
+    "malacca": {"note":"Sea-route alternatives include Sunda and Lombok. Their usable spare capacity is not established here.","alternatives":[{"name":"Lombok Strait","lat":-8.5,"lng":115.7},{"name":"Sunda Strait","lat":-5.9,"lng":105.8}]},
+    "hormuz": {"note":"Saudi and UAE bypass pipelines can carry some crude. EIA cites about 4.7 mb/d potential bypass capacity; this is not guaranteed available capacity for this scenario.","alternatives":[{"name":"Saudi Red Sea export area","lat":24,"lng":38.2},{"name":"Fujairah export area","lat":25.1,"lng":56.4}]},
+    "suez": {"note":"The baseline combines the canal and SUMED pipeline. This case interrupts that combined corridor. Cape diversion adds time.","alternatives":[{"name":"Cape of Good Hope","lat":-34.5,"lng":18.5}]},
+    "bab": {"note":"Cape diversion avoids the Red Sea passage. Longer voyages increase delivery time and shipping costs.","alternatives":[{"name":"Cape of Good Hope","lat":-34.5,"lng":18.5}]},
+    "danish": {"note":"Kiel Canal serves smaller tankers, mainly carrying products. It is not an equivalent replacement for all Danish Strait traffic.","alternatives":[{"name":"Kiel Canal","lat":54.3,"lng":9.8}]},
+    "turkish": {"note":"The baseline measures Dardanelles transit. Alternative pipelines serve different origins and cannot replace every cargo.","alternatives":[{"name":"Ceyhan pipeline export area","lat":36.9,"lng":35.9}]},
+    "panama": {"note":"The baseline is FY2025, mostly products. Sea diversions are longer; the Trans-Panama pipeline handles crude.","alternatives":[{"name":"Cape Horn","lat":-56,"lng":-67.3},{"name":"Trans-Panama corridor","lat":8.9,"lng":-82.5}]}
+  }
+}

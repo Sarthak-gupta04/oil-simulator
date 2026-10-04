@@ -115,3 +115,5 @@
 .map-layer-add input{margin:0;accent-color:#a3e635;cursor:pointer}
 .dot.lime{background:#a3e635}
 @media(max-width:760px){.map-layer-bar{align-items:flex-start;flex-direction:column;padding:10px 16px 0}.map-layer-bar p{text-align:left}.map-layer-base,.map-layer-add{padding:7px 10px}}
+.shipping-detail-link{display:inline-block;margin:0 0 14px;line-height:1.5}.nav-links{flex-wrap:wrap}
+@media(max-width:950px){.site-nav{height:auto;min-height:68px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px;gap:8px}.nav-links{width:100%;justify-content:flex-start}}
