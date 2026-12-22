@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { DEFAULT_SHIPPING_CASE, normalizeShippingCase, shippingOutcome, shippingSearch } from './shippingMath.js';
-const run = values => shippingOutcome(20.9, { ...DEFAULT_SHIPPING_CASE, ...values }, 96.41);
+import { DEFAULT_SHIPPING_CASE, normalizeShippingCase, REAL_2026_CASE, shippingOutcome, shippingSearch } from './shippingMath.js';
+const run = values => shippingOutcome(20.9, { ...DEFAULT_SHIPPING_CASE, reroute: 0, lag: 0, stockBudget: 0, stockRate: 0, response: 5, closure: 50, days: 30, ...values }, 96.41);
 test('zero interruption preserves the baseline without drawing stocks', () => {
   const result = run({ closure: 0, stockBudget: 100, stockRate: 5 });
   assert.equal(result.price, 96.41);
@@ -40,6 +40,11 @@ test('shared inputs round trip and invalid values are bounded', () => {
   const model = normalizeShippingCase({ route: 'malacca', closure: 100, days: 90, lag: 90 }, ['hormuz', 'malacca']);
   const decoded = Object.fromEntries(new URLSearchParams(shippingSearch(model)));
   assert.deepEqual(normalizeShippingCase(decoded, ['hormuz', 'malacca']), model);
-  assert.equal(normalizeShippingCase({ days: Infinity, closure: -10 }).days, 30);
+  assert.equal(normalizeShippingCase({ days: Infinity, closure: -10 }).days, DEFAULT_SHIPPING_CASE.days);
   assert.equal(normalizeShippingCase({ route: 'unknown' }, ['malacca']).route, 'malacca');
+});
+
+test('the 2026 preset lands near the oil that really went missing', () => {
+  const result = shippingOutcome(20.9, REAL_2026_CASE, 68.12);
+  assert.ok(Math.abs(result.averageShortfall - 9.6) < 0.5);
 });

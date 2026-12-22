@@ -69,7 +69,7 @@ export function StatusTimeline({ region }) {
   return <section className="explorer-card seabed-timeline">
     <div className="insight-heading"><div><p className="eyebrow">PROJECT STATUS</p><h2>How far has this area progressed?</h2><p>{timeline.context}</p></div><EvidenceBadge kind="Source checked" date="2026-09-30" /></div>
     <ol className="status-steps">{timeline.stages.map((stage, index) => <li key={stage.name} className={stage.tone}><span className="status-number">{index + 1}</span><div><span className="status-stage">{stage.name}</span><strong>{stage.state}</strong><p>{stage.detail}</p><StatusLink href={stage.source}>Evidence</StatusLink></div></li>)}</ol>
-    <p className="insight-note">{timeline.note} Status can change; follow the linked regulator for newer decisions.</p>
+    <p className="insight-note">{timeline.note} </p>
   </section>;
 }
 
@@ -81,16 +81,16 @@ export function MineralPathway({ mining, output, indirectDemand, changeMining })
   const metals = containedMetals(output);
   const highNickel = mining.chemistry !== 'lfp';
   return <section className="explorer-card seabed-pathway">
-    <div className="insight-heading"><div><p className="eyebrow">MINERALS → BATTERIES → OIL</p><h2>Trace the possible pathway</h2><p>NORI-D is the quantitative example, regardless of which region you selected on the globe.</p></div><EvidenceBadge kind="Illustration" /></div>
+    <div className="insight-heading"><div><p className="eyebrow">MINERALS → BATTERIES → OIL</p><h2>From nodule to battery to oil</h2><p>Uses one real project, NORI-D in the Pacific, whichever region you pick on the globe.</p></div></div>
     <div className="path-flow">
-      <PathStep label="1 · Collected nodules" value={`${output.toFixed(1)} Mt/yr wet`} detail="Your proposed output for one project. The company describes a 3.0 Mt/yr nameplate collection system, subject to approval." badge="User scenario" date="2026 proposal" source="https://investors.metals.co/news-releases/news-release-details/tmc-provides-second-quarter-2026-corporate-update" />
-      <PathStep label="2 · Contained metals" value={`${metals.nickel.toFixed(1)} kt Ni · ${metals.cobalt.toFixed(1)} kt Co`} detail={`Also ${metals.copper.toFixed(1)} kt Cu and ${metals.manganese.toFixed(0)} kt Mn. Uses 28% moisture and NORI-D dry grades; before processing losses.`} badge="Company estimate" date="2025 resource" source={NORI_D_RESOURCE.source} />
-      <PathStep label="3 · Battery chemistry" value={highNickel ? 'Nickel-rich NMC/NCA' : 'LFP'} detail={highNickel ? 'Nickel and some cobalt can be used in these cathodes. Metal availability alone does not establish battery or vehicle output.' : 'LFP cathodes contain no nickel or cobalt. Nodule nickel/cobalt therefore have no direct cathode pathway in this case.'} badge="IEA analysis" date="2026" source={IEA_BATTERIES} />
-      <PathStep label="4 · Oil demand" value={`${indirectDemand.toFixed(1)} mb/d`} detail="An independent extra EV oil-displacement assumption entered by you. It is not calculated from mineral content or battery chemistry; LFP EVs can also displace oil." badge="User assumption" source={IEA_EV} sourceLabel="IEA context" />
+      <PathStep label="1 · Collected nodules" value={`${output.toFixed(1)} Mt/yr wet`} detail="Set with the slider above. The company plans 3.0 Mt a year if approved." badge="User scenario" date="2026 proposal" source="https://investors.metals.co/news-releases/news-release-details/tmc-provides-second-quarter-2026-corporate-update" />
+      <PathStep label="2 · Contained metals" value={`${metals.nickel.toFixed(1)} kt Ni · ${metals.cobalt.toFixed(1)} kt Co`} detail={`Also ${metals.copper.toFixed(1)} kt Cu and ${metals.manganese.toFixed(0)} kt Mn. Assumes 28% water and the grades the company reports, before processing losses.`} badge="Company estimate" date="2025 resource" source={NORI_D_RESOURCE.source} />
+      <PathStep label="3 · Battery chemistry" value={highNickel ? 'Nickel-rich NMC/NCA' : 'LFP'} detail={highNickel ? 'These batteries use nickel and some cobalt.' : 'These batteries use no nickel or cobalt, so nodules would not help here.'} badge="IEA analysis" date="2026" source={IEA_BATTERIES} />
+      <PathStep label="4 · Oil demand" value={`${indirectDemand.toFixed(1)} mb/d`} detail="Your own guess from the slider above. Mining tonnes cannot tell us this number." badge="User assumption" source={IEA_EV} sourceLabel="IEA context" />
     </div>
     <div className="chemistry-picker" role="group" aria-label="Battery chemistry"><span>Compare battery chemistry</span><button type="button" aria-pressed={highNickel} onClick={() => changeMining('chemistry', 'nmc')}>Nickel-rich NMC/NCA</button><button type="button" aria-pressed={!highNickel} onClick={() => changeMining('chemistry', 'lfp')}>LFP</button></div>
-    <div className="scale-comparison"><span>Scale check against estimated 2025 world mine production</span><div><strong>{(metals.nickel / USGS_2025_MINE_PRODUCTION_KT.nickel * 100).toFixed(2)}%</strong><small>contained Ni vs <StatusLink href={USGS_2025_MINE_PRODUCTION_KT.nickelSource}>USGS nickel</StatusLink></small></div><div><strong>{(metals.cobalt / USGS_2025_MINE_PRODUCTION_KT.cobalt * 100).toFixed(2)}%</strong><small>contained Co vs <StatusLink href={USGS_2025_MINE_PRODUCTION_KT.cobaltSource}>USGS cobalt</StatusLink></small></div><p>This compares a hypothetical project's contained metal with USGS's estimated global mine output from a different year. It is not additional market supply.</p></div>
-    <p className="insight-note"><strong>Where the calculation stops:</strong> contained metal is a theoretical upper bound, not recovered or battery-grade output. Processing yield, allocation to batteries, vehicle sales, and extra oil displacement are not established by the nodule data. For context, the IEA estimates the <em>entire</em> EV fleet displaced about 1.7 mb/d in 2025; that figure is not attributable to seabed mining. <StatusLink href={IEA_EV}>IEA EV outlook</StatusLink></p>
+    <div className="scale-comparison"><span>Compared with all mines in the world, 2025</span><div><strong>{(metals.nickel / USGS_2025_MINE_PRODUCTION_KT.nickel * 100).toFixed(2)}%</strong><small>contained Ni vs <StatusLink href={USGS_2025_MINE_PRODUCTION_KT.nickelSource}>USGS nickel</StatusLink></small></div><div><strong>{(metals.cobalt / USGS_2025_MINE_PRODUCTION_KT.cobalt * 100).toFixed(2)}%</strong><small>contained Co vs <StatusLink href={USGS_2025_MINE_PRODUCTION_KT.cobaltSource}>USGS cobalt</StatusLink></small></div></div>
+    <p className="insight-note">These are upper limits, because some metal is always lost in processing. For scale, all the world’s electric vehicles together replaced about 1.7 mb/d of oil in 2025. <StatusLink href={IEA_EV}>IEA EV outlook</StatusLink></p>
   </section>;
 }
 
@@ -117,9 +117,9 @@ const environmental = {
 
 export function EnvironmentalEvidence({ region }) {
   const evidence = environmental[region.mineral];
-  return <section className="explorer-card seabed-environment"><div className="insight-heading"><div><p className="eyebrow">ENVIRONMENTAL EVIDENCE</p><h2>What is at stake for {region.mineral.toLowerCase()}?</h2><p>Evidence topics for the selected mineral type. No single impact score is defensible.</p></div><EvidenceBadge kind="Research" date="2025–2026" /></div>
+  return <section className="explorer-card seabed-environment"><div className="insight-heading"><div><p className="eyebrow">ENVIRONMENTAL EVIDENCE</p><h2>What is at stake for {region.mineral.toLowerCase()}?</h2><p>What scientists know and do not know yet.</p></div><EvidenceBadge kind="Research" date="2025–2026" /></div>
     <div className="environment-grid"><div><span>Seafloor habitat</span><p>{evidence.habitat}</p></div><div><span>Sediment and water</span><p>{evidence.plume}</p></div><div><span>What remains unknown</span><p>{evidence.gap}</p></div></div>
-    <p className="insight-note">These are possible effects, not measured damage at this marker. Environmental review must use project-specific baseline data and methods. <StatusLink href={evidence.source}>Scientific source</StatusLink> · <StatusLink href={ISA_EIA}>ISA assessment guidance</StatusLink></p>
+    <p className="insight-note"><StatusLink href={evidence.source}>Scientific source</StatusLink> · <StatusLink href={ISA_EIA}>ISA assessment guidance</StatusLink></p>
     <Link to="/demand">Explore how technology choices affect oil demand →</Link>
   </section>;
 }

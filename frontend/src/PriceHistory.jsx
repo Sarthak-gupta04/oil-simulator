@@ -1,10 +1,10 @@
 import React, { useMemo, useState } from 'react';
+import { shortMonth, shortDate } from './dates';
 
 const WIDTH = 720;
 const HEIGHT = 280;
 const PLOT = { left: 52, right: 18, top: 20, bottom: 38 };
 const money = value => value == null ? 'No observation' : `$${value.toFixed(2)}`;
-const shortDate = date => new Date(`${date}T00:00:00Z`).toLocaleDateString('en-US', { month: 'short', year: '2-digit', timeZone: 'UTC' });
 
 function nearestIndex(points, time) {
   let low = 0;
@@ -18,7 +18,7 @@ function nearestIndex(points, time) {
   return low;
 }
 
-export default function PriceHistory({ wtiHistory = [], brentHistory = [], sources }) {
+export default function PriceHistory({ wtiHistory = [], brentHistory = [], sources, shocks = [] }) {
   const [period, setPeriod] = useState('1Y');
   const [selectedIndex, setSelectedIndex] = useState(null);
   const chart = useMemo(() => {
@@ -57,6 +57,7 @@ export default function PriceHistory({ wtiHistory = [], brentHistory = [], sourc
   const plotWidth = WIDTH - PLOT.left - PLOT.right;
   const plotHeight = HEIGHT - PLOT.top - PLOT.bottom;
   const cursorX = chart.x(selected.time);
+  const marks = shocks.map(item => ({ ...item, time: Date.parse(`${item.date}T00:00:00Z`) })).filter(item => item.time >= chart.firstTime && item.time <= chart.lastTime).map((item, index) => ({ ...item, number: index + 1 }));
   const choosePoint = event => {
     const rect = event.currentTarget.getBoundingClientRect();
     const svgX = (event.clientX - rect.left) / rect.width * WIDTH;
@@ -66,8 +67,8 @@ export default function PriceHistory({ wtiHistory = [], brentHistory = [], sourc
   };
 
   return <section className="data-panel history-panel" aria-label="Historical WTI and Brent oil prices">
-    <div className="panel-heading"><div><p className="eyebrow">OBSERVED PRICES</p><h2>WTI and Brent history</h2></div><div className="period-options" aria-label="Chart period">{['1M', '1Y', '5Y'].map(option => <button key={option} type="button" aria-pressed={period === option} onClick={() => { setPeriod(option); setSelectedIndex(null); }}>{option}</button>)}</div></div>
-    <div className="selected-prices"><strong>{selected.date}</strong><span className="wti-legend">WTI {money(selected.wti)}</span><span className="brent-legend">Brent {money(selected.brent)}</span></div>
+    <div className="panel-heading"><div><p className="eyebrow">PRICE HISTORY</p><h2>WTI and Brent history</h2></div><div className="period-options" aria-label="Chart period">{['1M', '1Y', '5Y'].map(option => <button key={option} type="button" aria-pressed={period === option} onClick={() => { setPeriod(option); setSelectedIndex(null); }}>{option}</button>)}</div></div>
+    <div className="selected-prices"><strong>{shortDate(selected.date)}</strong><span className="wti-legend">WTI {money(selected.wti)}</span><span className="brent-legend">Brent {money(selected.brent)}</span></div>
     <svg className="history-chart" viewBox={`0 0 ${WIDTH} ${HEIGHT}`} role="img" aria-label={`Observed oil prices from ${chart.points[0].date} to ${chart.points.at(-1).date}. Use the date slider below to inspect values.`}>
       {[0, 0.5, 1].map(fraction => {
         const price = chart.maximum - fraction * (chart.maximum - chart.minimum);
@@ -76,13 +77,15 @@ export default function PriceHistory({ wtiHistory = [], brentHistory = [], sourc
       })}
       <path d={chart.brentPath} className="brent-line" />
       <path d={chart.wtiPath} className="wti-line" />
+      {marks.map(item => <g key={item.date} className="history-mark"><title>{`${item.label}, ${shortDate(item.date)}`}</title><circle cx={chart.x(item.time)} cy={PLOT.top + 5} r="7" /><text x={chart.x(item.time)} y={PLOT.top + 8.5} textAnchor="middle">{item.number}</text><line x1={chart.x(item.time)} x2={chart.x(item.time)} y1={PLOT.top + 13} y2={PLOT.top + plotHeight} /></g>)}
       <line x1={cursorX} y1={PLOT.top} x2={cursorX} y2={PLOT.top + plotHeight} className="chart-cursor" />
       {['wti', 'brent'].map(key => Number.isFinite(selected[key]) && <circle key={key} cx={cursorX} cy={chart.y(selected[key])} r="5" className={`${key}-point`} />)}
-      <text x={PLOT.left} y={HEIGHT - 8} className="chart-label">{shortDate(chart.points[0].date)}</text>
-      <text x={PLOT.left + plotWidth / 2} y={HEIGHT - 8} textAnchor="middle" className="chart-label">{shortDate(chart.points[Math.floor(chart.points.length / 2)].date)}</text>
-      <text x={WIDTH - PLOT.right} y={HEIGHT - 8} textAnchor="end" className="chart-label">{shortDate(chart.points.at(-1).date)}</text>
+      <text x={PLOT.left} y={HEIGHT - 8} className="chart-label">{shortMonth(chart.points[0].date)}</text>
+      <text x={PLOT.left + plotWidth / 2} y={HEIGHT - 8} textAnchor="middle" className="chart-label">{shortMonth(chart.points[Math.floor(chart.points.length / 2)].date)}</text>
+      <text x={WIDTH - PLOT.right} y={HEIGHT - 8} textAnchor="end" className="chart-label">{shortMonth(chart.points.at(-1).date)}</text>
       <rect x={PLOT.left} y={PLOT.top} width={plotWidth} height={plotHeight} fill="transparent" onPointerMove={choosePoint} onClick={choosePoint} />
     </svg>
+    {marks.length > 0 && <ol className="history-marks">{marks.map(item => <li key={item.date}><b>{item.number}</b>{item.label}, {shortDate(item.date)}</li>)}</ol>}
     <label className="chart-slider-label" htmlFor="history-date">Explore date</label>
     <input id="history-date" className="history-slider" type="range" min="0" max={chart.points.length - 1} step="1" value={activeIndex} onChange={event => setSelectedIndex(Number(event.target.value))} />
     <p className="data-source">USD per barrel · Daily observations · <a href={sources.wti} target="_blank" rel="noreferrer">EIA WTI</a> · <a href={sources.brent} target="_blank" rel="noreferrer">EIA Brent</a></p>
