@@ -1,0 +1,182 @@
+{
+  "hormuz_flow_mbd": {
+    "source": "https://www.eia.gov/todayinenergy/detail.php?id=68485",
+    "note": "Crude oil and petroleum liquids through the Strait of Hormuz, quarterly average, as revised by EIA in November 2026. EIA warns that ship-tracking signals there have been unreliable since February 2026.",
+    "quarters": {
+      "2025Q4": 21.6,
+      "2026Q1": 15.0,
+      "2026Q2": 5.1,
+      "2026Q3": 9.1
+    },
+    "lost_production": {
+      "quarter": "2026Q2",
+      "months_mbd": {
+        "2026-04": 10.4,
+        "2026-05": 10.9,
+        "2026-06": 7.5
+      },
+      "source": "https://www.eia.gov/outlooks/steo/report/global_oil.php",
+      "note": "Crude production shut in because of the closure, using the latest EIA estimate for each month: April from the July 2026 Short-Term Energy Outlook, June from August, and May from December."
+    }
+  },
+  "supply_losses": [
+    {
+      "name": "Iraq invades Kuwait",
+      "date": "1990-08-02",
+      "loss_mbd": 4.3,
+      "source": "https://www.eia.gov/todayinenergy/detail.php?id=730"
+    },
+    {
+      "name": "Abqaiq attack",
+      "date": "2019-09-16",
+      "loss_mbd": 5.7,
+      "source": "https://www.eia.gov/todayinenergy/detail.php?id=41513"
+    }
+  ],
+  "labels": [
+    {
+      "from": "1990-08-02",
+      "to": "1990-08-10",
+      "label": "Iraq invades Kuwait",
+      "source": "https://www.eia.gov/todayinenergy/detail.php?id=730"
+    },
+    {
+      "from": "1991-01-17",
+      "to": "1991-01-17",
+      "label": "Gulf War air strikes begin",
+      "source": "https://neb-one.gc.ca/en/data-analysis/energy-markets/market-snapshots/2020/market-snapshot-how-does-early-2020-crude-oil-price-drop-compare-other-historic-events-in-global-crude-oil-markets.html"
+    },
+    {
+      "from": "1991-08-19",
+      "to": "1991-08-19",
+      "label": "Coup attempt in Moscow",
+      "source": "https://www.ogj.com/general-interest/companies/article/17238323/soviet-union-investment-outlook-improves-in-wake-of-failed-coup"
+    },
+    {
+      "from": "1998-03-23",
+      "to": "1998-03-23",
+      "label": "Three big producers agree to cut output",
+      "source": "https://www.ogj.com/home/article/17226323/historic-opec-non-opec-accord-puts-brakes-on-oil-price-plunge"
+    },
+    {
+      "from": "2001-09-24",
+      "to": "2001-09-24",
+      "label": "Recession fears after 9/11",
+      "source": "https://www.ogj.com/general-interest/companies/article/17221199/ogj-newsletter"
+    },
+    {
+      "from": "2003-03-18",
+      "to": "2003-03-18",
+      "label": "Traders expect a short Iraq war",
+      "source": "https://www.voanews.com/a/a-13-a-2003-03-19-60-oil-66311797/542843.html"
+    },
+    {
+      "from": "2008-09-22",
+      "to": "2008-09-22",
+      "label": "Record jump as a contract expires",
+      "source": "https://www.ogj.com/general-interest/companies/article/17268385/record-spike-in-crude-price"
+    },
+    {
+      "from": "2011-02-22",
+      "to": "2011-02-22",
+      "label": "Uprising in Libya",
+      "source": "https://www.npr.org/2011/02/22/133966389/in-oil-market-worries-unrest-will-spread-further"
+    },
+    {
+      "from": "2011-05-05",
+      "to": "2011-05-05",
+      "label": "Commodity sell-off",
+      "source": "https://www.ogj.com/general-interest/economics-markets/article/17266902/oil-prices-plummeted-in-early-may"
+    },
+    {
+      "from": "2012-06-29",
+      "to": "2012-06-29",
+      "label": "Euro zone rescue deal",
+      "source": "https://www.ogj.com/general-interest/economics-markets/article/17274463/market-watch-energy-prices-spike-as-eu-attempts-to-rescue-economy"
+    },
+    {
+      "from": "2014-11-28",
+      "to": "2014-11-28",
+      "label": "OPEC decides not to cut output",
+      "source": "https://www.ogj.com/general-interest/economics-markets/article/17271461/market-watch-nymex-crude-oil-prices-dive-after-opec-maintains-quota"
+    },
+    {
+      "from": "2015-07-06",
+      "to": "2015-07-06",
+      "label": "Greek “no” vote and market slump in China",
+      "source": "https://www.business-standard.com/amp/article/reuters/oil-prices-tumble-after-greece-vote-china-stock-market-turmoil-115070600192_1.html"
+    },
+    {
+      "from": "2016-11-30",
+      "to": "2016-11-30",
+      "label": "OPEC agrees to cut output",
+      "source": "https://www.ogj.com/general-interest/article/17250603/market-watch-nymex-oil-prices-soar-on-opec-production-cut-plans"
+    },
+    {
+      "from": "2017-03-08",
+      "to": "2017-03-08",
+      "label": "Record US oil stocks",
+      "source": "https://www.ogj.com/general-interest/article/17288097/market-watch-crude-oil-prices-fall-after-record-us-inventory-increase"
+    },
+    {
+      "from": "2018-11-13",
+      "to": "2018-11-13",
+      "label": "OPEC lowers its demand forecast",
+      "source": "https://www.icis.com/explore/resources/news/2018/11/13/10280962/us-crude-futures-plunge-4-24-bbl-on-downbeat-opec-forecast"
+    },
+    {
+      "from": "2019-05-23",
+      "to": "2019-05-23",
+      "label": "US–China trade war fears",
+      "source": "https://www.ogj.com/general-interest/economics-markets/article/17279319/market-watch-oil-prices-tumble-after-us-china-news"
+    },
+    {
+      "from": "2019-08-01",
+      "to": "2019-08-01",
+      "label": "New US tariffs on China",
+      "source": "https://www.cnbc.com/2019/08/01/oil-plunges-down-more-than-6percent-after-trump-adds-tariffs-on-china.html"
+    },
+    {
+      "from": "2019-09-16",
+      "to": "2019-09-16",
+      "label": "Attack on Saudi oil plants",
+      "source": "https://www.eia.gov/todayinenergy/detail.php?id=41413"
+    },
+    {
+      "from": "2020-03-09",
+      "to": "2020-03-09",
+      "label": "Producers drop their output deal as Covid spreads",
+      "source": "https://www.eia.gov/todayinenergy/detail.php?id=43275"
+    },
+    {
+      "from": "2020-04-21",
+      "to": "2020-04-21",
+      "label": "Storage fills up in the pandemic",
+      "source": "https://www.eia.gov/todayinenergy/detail.php?id=46336"
+    },
+    {
+      "from": "2021-07-19",
+      "to": "2021-07-19",
+      "label": "OPEC+ output deal and the Delta variant",
+      "source": "https://www.cnbc.com/2021/07/19/us-oil-drops-5percent-to-fall-below-70-amid-opec-production-boost-and-covid-fears.html"
+    },
+    {
+      "from": "2021-11-26",
+      "to": "2021-11-29",
+      "label": "Omicron variant",
+      "source": "https://www.eia.gov/todayinenergy/detail.php?id=50618"
+    },
+    {
+      "from": "2025-04-03",
+      "to": "2025-04-03",
+      "label": "US tariffs and extra OPEC+ oil",
+      "source": "https://hartenergy.com/exclusives/oil-dives-more-6-steepest-fall-3-years-tariffs-opec-supply-boost-212504"
+    },
+    {
+      "from": "2026-09-25",
+      "to": "2026-09-25",
+      "label": "US–Iran truce talks",
+      "source": "https://investorsking.com/2026/09/25/oil-prices-fall-as-us-iran-truce-talks-raise-hopes-of-hormuz-reopening/"
+    }
+  ]
+}

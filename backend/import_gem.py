@@ -77,6 +77,17 @@ def import_workbook(path, offshore_only=True, retain_ids=None):
     return result
 
 
+def light_fields(fields):
+    """Position and colour group only, so the home page globe loads fast."""
+    def group(status):
+        if status.lower() == "operating":
+            return 0
+        planned = ("development", "discovered", "exploration")
+        return 1 if any(word in status.lower() for word in planned) else 2
+
+    return [[round(item["lat"], 2), round(item["lng"], 2), group(item["status"])] for item in fields]
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("workbook", type=Path)
@@ -92,8 +103,9 @@ def main():
     fields = import_workbook(args.workbook, not args.all_locations, retain_ids)
     encoded = json.dumps(fields, separators=(",", ":"))
     (BASE / "globe_fields.json").write_text(encoded, encoding="utf-8")
-    frontend = BASE.parent / "frontend" / "src" / "data" / "globe_fields.json"
-    frontend.write_text(encoded, encoding="utf-8")
+    site_data = BASE.parent / "frontend" / "src" / "data"
+    (site_data / "globe_fields.json").write_text(encoded, encoding="utf-8")
+    (site_data / "fields_lite.json").write_text(json.dumps(light_fields(fields), separators=(",", ":")), encoding="utf-8")
     meta = {"vintage": args.vintage, "unit": "oil and gas extraction field or project",
             "selection": "Offshore coordinates retained from prior selection" if args.retain_selection else "All valid coordinates" if args.all_locations else "Offshore coordinates by land mask"}
     (BASE / "field_meta.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")

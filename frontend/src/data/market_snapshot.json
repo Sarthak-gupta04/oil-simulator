@@ -1,245 +1,13 @@
 {
   "wti": {
-    "date": "2026-09-22",
-    "usd_per_barrel": 96.41
+    "date": "2026-12-15",
+    "usd_per_barrel": 77.73
   },
   "brent": {
-    "date": "2026-09-22",
-    "usd_per_barrel": 114.89
+    "date": "2026-12-15",
+    "usd_per_barrel": 83.33
   },
   "wti_history": [
-    {
-      "date": "2021-09-20",
-      "usd_per_barrel": 70.41
-    },
-    {
-      "date": "2021-09-21",
-      "usd_per_barrel": 70.51
-    },
-    {
-      "date": "2021-09-22",
-      "usd_per_barrel": 72.37
-    },
-    {
-      "date": "2021-09-23",
-      "usd_per_barrel": 73.43
-    },
-    {
-      "date": "2021-09-24",
-      "usd_per_barrel": 74.18
-    },
-    {
-      "date": "2021-09-27",
-      "usd_per_barrel": 75.54
-    },
-    {
-      "date": "2021-09-28",
-      "usd_per_barrel": 75.44
-    },
-    {
-      "date": "2021-09-29",
-      "usd_per_barrel": 75.06
-    },
-    {
-      "date": "2021-09-30",
-      "usd_per_barrel": 75.22
-    },
-    {
-      "date": "2021-10-01",
-      "usd_per_barrel": 76.01
-    },
-    {
-      "date": "2021-10-04",
-      "usd_per_barrel": 77.68
-    },
-    {
-      "date": "2021-10-05",
-      "usd_per_barrel": 79.17
-    },
-    {
-      "date": "2021-10-06",
-      "usd_per_barrel": 77.66
-    },
-    {
-      "date": "2021-10-07",
-      "usd_per_barrel": 78.46
-    },
-    {
-      "date": "2021-10-08",
-      "usd_per_barrel": 79.55
-    },
-    {
-      "date": "2021-10-11",
-      "usd_per_barrel": 80.64
-    },
-    {
-      "date": "2021-10-12",
-      "usd_per_barrel": 80.75
-    },
-    {
-      "date": "2021-10-13",
-      "usd_per_barrel": 80.67
-    },
-    {
-      "date": "2021-10-14",
-      "usd_per_barrel": 81.43
-    },
-    {
-      "date": "2021-10-15",
-      "usd_per_barrel": 82.39
-    },
-    {
-      "date": "2021-10-18",
-      "usd_per_barrel": 82.62
-    },
-    {
-      "date": "2021-10-19",
-      "usd_per_barrel": 83.19
-    },
-    {
-      "date": "2021-10-20",
-      "usd_per_barrel": 84.4
-    },
-    {
-      "date": "2021-10-21",
-      "usd_per_barrel": 82.64
-    },
-    {
-      "date": "2021-10-22",
-      "usd_per_barrel": 84.53
-    },
-    {
-      "date": "2021-10-25",
-      "usd_per_barrel": 84.64
-    },
-    {
-      "date": "2021-10-26",
-      "usd_per_barrel": 85.64
-    },
-    {
-      "date": "2021-10-27",
-      "usd_per_barrel": 82.66
-    },
-    {
-      "date": "2021-10-28",
-      "usd_per_barrel": 82.78
-    },
-    {
-      "date": "2021-10-29",
-      "usd_per_barrel": 83.5
-    },
-    {
-      "date": "2021-11-01",
-      "usd_per_barrel": 84.08
-    },
-    {
-      "date": "2021-11-02",
-      "usd_per_barrel": 83.91
-    },
-    {
-      "date": "2021-11-03",
-      "usd_per_barrel": 80.82
-    },
-    {
-      "date": "2021-11-04",
-      "usd_per_barrel": 78.88
-    },
-    {
-      "date": "2021-11-05",
-      "usd_per_barrel": 81.25
-    },
-    {
-      "date": "2021-11-08",
-      "usd_per_barrel": 81.96
-    },
-    {
-      "date": "2021-11-09",
-      "usd_per_barrel": 84.12
-    },
-    {
-      "date": "2021-11-10",
-      "usd_per_barrel": 81.23
-    },
-    {
-      "date": "2021-11-11",
-      "usd_per_barrel": 81.47
-    },
-    {
-      "date": "2021-11-12",
-      "usd_per_barrel": 80.87
-    },
-    {
-      "date": "2021-11-15",
-      "usd_per_barrel": 80.85
-    },
-    {
-      "date": "2021-11-16",
-      "usd_per_barrel": 80.76
-    },
-    {
-      "date": "2021-11-17",
-      "usd_per_barrel": 78.32
-    },
-    {
-      "date": "2021-11-18",
-      "usd_per_barrel": 78.92
-    },
-    {
-      "date": "2021-11-19",
-      "usd_per_barrel": 76.11
-    },
-    {
-      "date": "2021-11-22",
-      "usd_per_barrel": 76.74
-    },
-    {
-      "date": "2021-11-23",
-      "usd_per_barrel": 78.32
-    },
-    {
-      "date": "2021-11-24",
-      "usd_per_barrel": 78.32
-    },
-    {
-      "date": "2021-11-29",
-      "usd_per_barrel": 69.88
-    },
-    {
-      "date": "2021-11-30",
-      "usd_per_barrel": 66.14
-    },
-    {
-      "date": "2021-12-01",
-      "usd_per_barrel": 65.44
-    },
-    {
-      "date": "2021-12-02",
-      "usd_per_barrel": 66.6
-    },
-    {
-      "date": "2021-12-03",
-      "usd_per_barrel": 66.39
-    },
-    {
-      "date": "2021-12-06",
-      "usd_per_barrel": 69.62
-    },
-    {
-      "date": "2021-12-07",
-      "usd_per_barrel": 71.94
-    },
-    {
-      "date": "2021-12-08",
-      "usd_per_barrel": 72.43
-    },
-    {
-      "date": "2021-12-09",
-      "usd_per_barrel": 70.87
-    },
-    {
-      "date": "2021-12-10",
-      "usd_per_barrel": 71.71
-    },
     {
       "date": "2021-12-13",
       "usd_per_barrel": 71.19
@@ -5007,249 +4775,245 @@
     {
       "date": "2026-09-22",
       "usd_per_barrel": 96.41
-    }
-  ],
-  "brent_history": [
-    {
-      "date": "2021-09-20",
-      "usd_per_barrel": 73.59
     },
     {
-      "date": "2021-09-21",
-      "usd_per_barrel": 73.65
+      "date": "2026-09-23",
+      "usd_per_barrel": 93.38
     },
     {
-      "date": "2021-09-22",
-      "usd_per_barrel": 75.5
+      "date": "2026-09-24",
+      "usd_per_barrel": 95.88
     },
     {
-      "date": "2021-09-23",
-      "usd_per_barrel": 76.44
+      "date": "2026-09-25",
+      "usd_per_barrel": 85.23
     },
     {
-      "date": "2021-09-24",
-      "usd_per_barrel": 77.42
+      "date": "2026-09-28",
+      "usd_per_barrel": 99.37
     },
     {
-      "date": "2021-09-27",
-      "usd_per_barrel": 78.85
+      "date": "2026-09-29",
+      "usd_per_barrel": 96.16
     },
     {
-      "date": "2021-09-28",
-      "usd_per_barrel": 78.3
+      "date": "2026-09-30",
+      "usd_per_barrel": 97.18
     },
     {
-      "date": "2021-09-29",
-      "usd_per_barrel": 77.86
+      "date": "2026-10-01",
+      "usd_per_barrel": 99.77
     },
     {
-      "date": "2021-09-30",
-      "usd_per_barrel": 77.81
+      "date": "2026-10-02",
+      "usd_per_barrel": 97.89
     },
     {
-      "date": "2021-10-01",
-      "usd_per_barrel": 79.4
+      "date": "2026-10-05",
+      "usd_per_barrel": 96.13
     },
     {
-      "date": "2021-10-04",
-      "usd_per_barrel": 81.44
+      "date": "2026-10-06",
+      "usd_per_barrel": 96.24
     },
     {
-      "date": "2021-10-05",
-      "usd_per_barrel": 82.72
+      "date": "2026-10-07",
+      "usd_per_barrel": 95.02
     },
     {
-      "date": "2021-10-06",
-      "usd_per_barrel": 81.39
+      "date": "2026-10-08",
+      "usd_per_barrel": 98.26
     },
     {
-      "date": "2021-10-07",
-      "usd_per_barrel": 82.34
+      "date": "2026-10-09",
+      "usd_per_barrel": 98.73
     },
     {
-      "date": "2021-10-08",
-      "usd_per_barrel": 82.17
+      "date": "2026-10-12",
+      "usd_per_barrel": 94.99
     },
     {
-      "date": "2021-10-11",
+      "date": "2026-10-13",
+      "usd_per_barrel": 95.39
+    },
+    {
+      "date": "2026-10-14",
+      "usd_per_barrel": 96.34
+    },
+    {
+      "date": "2026-10-15",
+      "usd_per_barrel": 104.71
+    },
+    {
+      "date": "2026-10-16",
+      "usd_per_barrel": 108.21
+    },
+    {
+      "date": "2026-10-19",
+      "usd_per_barrel": 110.01
+    },
+    {
+      "date": "2026-10-20",
+      "usd_per_barrel": 107.89
+    },
+    {
+      "date": "2026-10-21",
+      "usd_per_barrel": 103.95
+    },
+    {
+      "date": "2026-10-22",
+      "usd_per_barrel": 104.27
+    },
+    {
+      "date": "2026-10-23",
+      "usd_per_barrel": 109.72
+    },
+    {
+      "date": "2026-10-26",
+      "usd_per_barrel": 105.25
+    },
+    {
+      "date": "2026-10-27",
+      "usd_per_barrel": 103.37
+    },
+    {
+      "date": "2026-10-28",
+      "usd_per_barrel": 106.25
+    },
+    {
+      "date": "2026-10-29",
+      "usd_per_barrel": 105.51
+    },
+    {
+      "date": "2026-10-30",
+      "usd_per_barrel": 107.56
+    },
+    {
+      "date": "2026-11-02",
+      "usd_per_barrel": 100.06
+    },
+    {
+      "date": "2026-11-03",
+      "usd_per_barrel": 99.64
+    },
+    {
+      "date": "2026-11-04",
+      "usd_per_barrel": 91.73
+    },
+    {
+      "date": "2026-11-05",
+      "usd_per_barrel": 94.05
+    },
+    {
+      "date": "2026-11-06",
+      "usd_per_barrel": 94.37
+    },
+    {
+      "date": "2026-11-09",
+      "usd_per_barrel": 90.4
+    },
+    {
+      "date": "2026-11-10",
+      "usd_per_barrel": 89.62
+    },
+    {
+      "date": "2026-11-11",
+      "usd_per_barrel": 89.62
+    },
+    {
+      "date": "2026-11-12",
+      "usd_per_barrel": 92.3
+    },
+    {
+      "date": "2026-11-13",
+      "usd_per_barrel": 91.96
+    },
+    {
+      "date": "2026-11-16",
+      "usd_per_barrel": 89.24
+    },
+    {
+      "date": "2026-11-17",
+      "usd_per_barrel": 89.53
+    },
+    {
+      "date": "2026-11-18",
+      "usd_per_barrel": 86.81
+    },
+    {
+      "date": "2026-11-19",
+      "usd_per_barrel": 86.78
+    },
+    {
+      "date": "2026-11-20",
+      "usd_per_barrel": 87.59
+    },
+    {
+      "date": "2026-11-23",
+      "usd_per_barrel": 81.42
+    },
+    {
+      "date": "2026-11-24",
+      "usd_per_barrel": 82.24
+    },
+    {
+      "date": "2026-11-25",
+      "usd_per_barrel": 84.02
+    },
+    {
+      "date": "2026-11-27",
+      "usd_per_barrel": 83.44
+    },
+    {
+      "date": "2026-11-30",
+      "usd_per_barrel": 82.77
+    },
+    {
+      "date": "2026-12-01",
+      "usd_per_barrel": 86.72
+    },
+    {
+      "date": "2026-12-02",
+      "usd_per_barrel": 87.39
+    },
+    {
+      "date": "2026-12-03",
+      "usd_per_barrel": 84.71
+    },
+    {
+      "date": "2026-12-04",
+      "usd_per_barrel": 85.15
+    },
+    {
+      "date": "2026-12-07",
+      "usd_per_barrel": 83.58
+    },
+    {
+      "date": "2026-12-08",
+      "usd_per_barrel": 84.21
+    },
+    {
+      "date": "2026-12-09",
+      "usd_per_barrel": 83.93
+    },
+    {
+      "date": "2026-12-10",
       "usd_per_barrel": 83.75
     },
     {
-      "date": "2021-10-12",
-      "usd_per_barrel": 83.53
+      "date": "2026-12-11",
+      "usd_per_barrel": 79.0
     },
     {
-      "date": "2021-10-13",
-      "usd_per_barrel": 83.53
+      "date": "2026-12-14",
+      "usd_per_barrel": 79.19
     },
     {
-      "date": "2021-10-14",
-      "usd_per_barrel": 83.86
-    },
-    {
-      "date": "2021-10-15",
-      "usd_per_barrel": 84.67
-    },
-    {
-      "date": "2021-10-18",
-      "usd_per_barrel": 84.13
-    },
-    {
-      "date": "2021-10-19",
-      "usd_per_barrel": 85.02
-    },
-    {
-      "date": "2021-10-20",
-      "usd_per_barrel": 85.76
-    },
-    {
-      "date": "2021-10-21",
-      "usd_per_barrel": 84.58
-    },
-    {
-      "date": "2021-10-22",
-      "usd_per_barrel": 85.43
-    },
-    {
-      "date": "2021-10-25",
-      "usd_per_barrel": 84.85
-    },
-    {
-      "date": "2021-10-26",
-      "usd_per_barrel": 85.11
-    },
-    {
-      "date": "2021-10-27",
-      "usd_per_barrel": 84.12
-    },
-    {
-      "date": "2021-10-28",
-      "usd_per_barrel": 83.4
-    },
-    {
-      "date": "2021-10-29",
-      "usd_per_barrel": 83.1
-    },
-    {
-      "date": "2021-11-01",
-      "usd_per_barrel": 84.51
-    },
-    {
-      "date": "2021-11-02",
-      "usd_per_barrel": 84.42
-    },
-    {
-      "date": "2021-11-03",
-      "usd_per_barrel": 81.1
-    },
-    {
-      "date": "2021-11-04",
-      "usd_per_barrel": 80.15
-    },
-    {
-      "date": "2021-11-05",
-      "usd_per_barrel": 82.43
-    },
-    {
-      "date": "2021-11-08",
-      "usd_per_barrel": 83.22
-    },
-    {
-      "date": "2021-11-09",
-      "usd_per_barrel": 84.52
-    },
-    {
-      "date": "2021-11-10",
-      "usd_per_barrel": 82.91
-    },
-    {
-      "date": "2021-11-11",
-      "usd_per_barrel": 83.4
-    },
-    {
-      "date": "2021-11-12",
-      "usd_per_barrel": 82.9
-    },
-    {
-      "date": "2021-11-15",
-      "usd_per_barrel": 81.94
-    },
-    {
-      "date": "2021-11-16",
-      "usd_per_barrel": 82.85
-    },
-    {
-      "date": "2021-11-17",
-      "usd_per_barrel": 80.67
-    },
-    {
-      "date": "2021-11-18",
-      "usd_per_barrel": 82.45
-    },
-    {
-      "date": "2021-11-19",
-      "usd_per_barrel": 80.24
-    },
-    {
-      "date": "2021-11-22",
-      "usd_per_barrel": 80.97
-    },
-    {
-      "date": "2021-11-23",
-      "usd_per_barrel": 83.43
-    },
-    {
-      "date": "2021-11-24",
-      "usd_per_barrel": 82.37
-    },
-    {
-      "date": "2021-11-25",
-      "usd_per_barrel": 82.05
-    },
-    {
-      "date": "2021-11-26",
-      "usd_per_barrel": 72.37
-    },
-    {
-      "date": "2021-11-29",
-      "usd_per_barrel": 73.34
-    },
-    {
-      "date": "2021-11-30",
-      "usd_per_barrel": 70.86
-    },
-    {
-      "date": "2021-12-01",
-      "usd_per_barrel": 69.53
-    },
-    {
-      "date": "2021-12-02",
-      "usd_per_barrel": 70.56
-    },
-    {
-      "date": "2021-12-03",
-      "usd_per_barrel": 70.71
-    },
-    {
-      "date": "2021-12-06",
-      "usd_per_barrel": 73.38
-    },
-    {
-      "date": "2021-12-07",
-      "usd_per_barrel": 75.54
-    },
-    {
-      "date": "2021-12-08",
-      "usd_per_barrel": 75.94
-    },
-    {
-      "date": "2021-12-09",
-      "usd_per_barrel": 74.1
-    },
-    {
-      "date": "2021-12-10",
-      "usd_per_barrel": 74.98
-    },
+      "date": "2026-12-15",
+      "usd_per_barrel": 77.73
+    }
+  ],
+  "brent_history": [
     {
       "date": "2021-12-13",
       "usd_per_barrel": 74.12
@@ -10073,12 +9837,252 @@
     {
       "date": "2026-09-22",
       "usd_per_barrel": 114.89
+    },
+    {
+      "date": "2026-09-23",
+      "usd_per_barrel": 117.45
+    },
+    {
+      "date": "2026-09-24",
+      "usd_per_barrel": 120.92
+    },
+    {
+      "date": "2026-09-25",
+      "usd_per_barrel": 116.01
+    },
+    {
+      "date": "2026-09-28",
+      "usd_per_barrel": 119.97
+    },
+    {
+      "date": "2026-09-29",
+      "usd_per_barrel": 113.96
+    },
+    {
+      "date": "2026-09-30",
+      "usd_per_barrel": 115.91
+    },
+    {
+      "date": "2026-10-01",
+      "usd_per_barrel": 114.82
+    },
+    {
+      "date": "2026-10-02",
+      "usd_per_barrel": 135.51
+    },
+    {
+      "date": "2026-10-05",
+      "usd_per_barrel": 125.51
+    },
+    {
+      "date": "2026-10-06",
+      "usd_per_barrel": 125.44
+    },
+    {
+      "date": "2026-10-07",
+      "usd_per_barrel": 126.0
+    },
+    {
+      "date": "2026-10-08",
+      "usd_per_barrel": 130.18
+    },
+    {
+      "date": "2026-10-09",
+      "usd_per_barrel": 130.03
+    },
+    {
+      "date": "2026-10-12",
+      "usd_per_barrel": 129.95
+    },
+    {
+      "date": "2026-10-13",
+      "usd_per_barrel": 125.78
+    },
+    {
+      "date": "2026-10-14",
+      "usd_per_barrel": 126.55
+    },
+    {
+      "date": "2026-10-15",
+      "usd_per_barrel": 126.35
+    },
+    {
+      "date": "2026-10-16",
+      "usd_per_barrel": 119.33
+    },
+    {
+      "date": "2026-10-19",
+      "usd_per_barrel": 118.82
+    },
+    {
+      "date": "2026-10-20",
+      "usd_per_barrel": 115.22
+    },
+    {
+      "date": "2026-10-21",
+      "usd_per_barrel": 117.37
+    },
+    {
+      "date": "2026-10-22",
+      "usd_per_barrel": 125.39
+    },
+    {
+      "date": "2026-10-23",
+      "usd_per_barrel": 128.3
+    },
+    {
+      "date": "2026-10-26",
+      "usd_per_barrel": 128.12
+    },
+    {
+      "date": "2026-10-27",
+      "usd_per_barrel": 123.1
+    },
+    {
+      "date": "2026-10-28",
+      "usd_per_barrel": 119.2
+    },
+    {
+      "date": "2026-10-29",
+      "usd_per_barrel": 115.28
+    },
+    {
+      "date": "2026-10-30",
+      "usd_per_barrel": 120.15
+    },
+    {
+      "date": "2026-11-02",
+      "usd_per_barrel": 107.39
+    },
+    {
+      "date": "2026-11-03",
+      "usd_per_barrel": 107.03
+    },
+    {
+      "date": "2026-11-04",
+      "usd_per_barrel": 91.84
+    },
+    {
+      "date": "2026-11-05",
+      "usd_per_barrel": 97.96
+    },
+    {
+      "date": "2026-11-06",
+      "usd_per_barrel": 97.83
+    },
+    {
+      "date": "2026-11-09",
+      "usd_per_barrel": 91.03
+    },
+    {
+      "date": "2026-11-10",
+      "usd_per_barrel": 90.16
+    },
+    {
+      "date": "2026-11-11",
+      "usd_per_barrel": 92.14
+    },
+    {
+      "date": "2026-11-12",
+      "usd_per_barrel": 95.42
+    },
+    {
+      "date": "2026-11-13",
+      "usd_per_barrel": 95.17
+    },
+    {
+      "date": "2026-11-16",
+      "usd_per_barrel": 92.9
+    },
+    {
+      "date": "2026-11-17",
+      "usd_per_barrel": 92.94
+    },
+    {
+      "date": "2026-11-18",
+      "usd_per_barrel": 92.88
+    },
+    {
+      "date": "2026-11-19",
+      "usd_per_barrel": 95.17
+    },
+    {
+      "date": "2026-11-20",
+      "usd_per_barrel": 92.76
+    },
+    {
+      "date": "2026-11-23",
+      "usd_per_barrel": 91.2
+    },
+    {
+      "date": "2026-11-24",
+      "usd_per_barrel": 91.8
+    },
+    {
+      "date": "2026-11-25",
+      "usd_per_barrel": 96.11
+    },
+    {
+      "date": "2026-11-26",
+      "usd_per_barrel": 98.14
+    },
+    {
+      "date": "2026-11-27",
+      "usd_per_barrel": 99.91
+    },
+    {
+      "date": "2026-11-30",
+      "usd_per_barrel": 99.13
+    },
+    {
+      "date": "2026-12-01",
+      "usd_per_barrel": 98.28
+    },
+    {
+      "date": "2026-12-02",
+      "usd_per_barrel": 101.81
+    },
+    {
+      "date": "2026-12-03",
+      "usd_per_barrel": 99.52
+    },
+    {
+      "date": "2026-12-04",
+      "usd_per_barrel": 96.89
+    },
+    {
+      "date": "2026-12-07",
+      "usd_per_barrel": 95.19
+    },
+    {
+      "date": "2026-12-08",
+      "usd_per_barrel": 101.36
+    },
+    {
+      "date": "2026-12-09",
+      "usd_per_barrel": 95.7
+    },
+    {
+      "date": "2026-12-10",
+      "usd_per_barrel": 90.83
+    },
+    {
+      "date": "2026-12-11",
+      "usd_per_barrel": 84.37
+    },
+    {
+      "date": "2026-12-14",
+      "usd_per_barrel": 84.28
+    },
+    {
+      "date": "2026-12-15",
+      "usd_per_barrel": 83.33
     }
   ],
   "balance": {
-    "month": "2026-08",
-    "supply_mbd": 99.63,
-    "demand_mbd": 103.7,
+    "month": "2026-11",
+    "supply_mbd": 104.47,
+    "demand_mbd": 103.76,
     "status": "historical estimate (not STEO forecast)"
   },
   "rigs": {
@@ -10093,28 +10097,27 @@
     "coverage_note": "Sum of reporting countries only; not a world production total."
   },
   "weekly": {
-    "week_ending": "2026-09-18",
-    "release_date": "2026-09-23",
+    "week_ending": "2026-12-11",
     "coverage": "United States",
     "commercial_crude_stocks": {
-      "value_mmbbl": 426.4,
-      "change_mmbbl": 3.0
+      "value_mmbbl": 422.5,
+      "change_mmbbl": -2.1
     },
     "domestic_production": {
-      "value_mbd": 13.939,
-      "change_kbd": -5
+      "value_mbd": 14.202,
+      "change_kbd": -13
     },
     "refinery_inputs": {
-      "value_mbd": 16.811,
-      "change_kbd": -519
+      "value_mbd": 17.17,
+      "change_kbd": -272
     }
   },
   "sources": {
     "wti": "https://www.eia.gov/dnav/pet/hist/RWTCD.htm",
     "brent": "https://www.eia.gov/dnav/pet/hist/RBRTED.htm",
-    "weekly_stocks": "https://ir.eia.gov/wpsr/psw00.json",
-    "weekly_balance": "https://ir.eia.gov/wpsr/table1.csv",
-    "balance": "https://www.eia.gov/outlooks/steo/archives/sep26_base.xlsx",
+    "weekly_stocks": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=WCESTUS1&f=W",
+    "weekly_balance": "https://www.eia.gov/petroleum/supply/weekly/",
+    "balance": "https://www.eia.gov/outlooks/steo/",
     "rigs": "https://rigcount.bakerhughes.com/static-files/fc134c86-069f-4d05-bdc7-8f226faab263",
     "jodi": "https://www.jodidata.org/oil/database/data-downloads.aspx",
     "fields": "https://globalenergymonitor.org/projects/global-oil-gas-extraction-tracker/"

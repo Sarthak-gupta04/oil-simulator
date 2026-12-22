@@ -1,4 +1,4 @@
-"""Dated observed market data and explicitly illustrative scenario calculations."""
+"""Optional API: market data, the tested forecast and scenario calculations."""
 import json
 import os
 from pathlib import Path
@@ -11,8 +11,10 @@ from pydantic import BaseModel, Field
 BASE = Path(__file__).resolve().parent
 MARKET = json.loads((BASE / "market_snapshot.json").read_text(encoding="utf-8"))
 FIELDS = json.loads((BASE / "globe_fields.json").read_text(encoding="utf-8"))
+FORECAST = BASE.parent / "frontend" / "src" / "data" / "forecast.json"
+DEFAULT_RESPONSE = 4  # same default as frontend/src/scenarioMath.js
 
-app = FastAPI(title="Oil Market Simulator API", version="2.0")
+app = FastAPI(title="Oil Market Simulator API", version="3.0")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["https://oil-simulator-mu.vercel.app", "http://localhost:5173"],
@@ -25,15 +27,15 @@ app.add_middleware(
 
 class SimulationRequest(BaseModel):
     # Each change is in million barrels per day versus the observed baseline.
-    demand_change_mbd: float = Field(default=0, ge=-2, le=2)
+    demand_change_mbd: float = Field(default=0, ge=-7, le=7)
     deepwater_supply_change_mbd: float = Field(default=0, ge=0, le=2)
     shipping_loss_mbd: float = Field(default=0, ge=0, le=2)
-    price_response_usd_per_barrel_per_mbd: float = Field(default=5, ge=2, le=10)
+    price_response_usd_per_barrel_per_mbd: float = Field(default=DEFAULT_RESPONSE, ge=1, le=10)
 
 
 def scenario_price(wti: float, demand_change: float, supply_change: float,
-                   shipping_loss: float = 0, price_response: float = 5) -> float:
-    # A transparent teaching assumption, not a fitted elasticity or price forecast.
+                   shipping_loss: float = 0, price_response: float = DEFAULT_RESPONSE) -> float:
+    # A straight-line rule of thumb. The tested forecast is served by /api/forecast.
     return round(max(0, wti + price_response * (demand_change + shipping_loss - supply_change)), 2)
 
 
@@ -45,6 +47,11 @@ def health():
 @app.get("/api/market")
 def market():
     return MARKET
+
+
+@app.get("/api/forecast")
+def forecast():
+    return json.loads(FORECAST.read_text(encoding="utf-8"))
 
 
 @app.get("/api/fields")
@@ -66,7 +73,7 @@ def simulate(request: SimulationRequest):
         "observed_wti": MARKET["wti"],
         "scenario_wti_usd_per_barrel": result,
         "scenario_change_usd_per_barrel": round(result - base, 2),
-        "assumption": "Editable illustrative dollars per barrel for each 1 million barrels/day net demand shift. Not a forecast or fitted model.",
+        "assumption": "Dollars per barrel for each million barrels a day of missing oil. A rule of thumb, not a forecast.",
         "demand_change_mbd": request.demand_change_mbd,
         "deepwater_supply_change_mbd": request.deepwater_supply_change_mbd,
         "shipping_loss_mbd": request.shipping_loss_mbd,

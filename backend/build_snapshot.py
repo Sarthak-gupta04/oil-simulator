@@ -6,7 +6,7 @@ excluded from Git; market_snapshot.json and globe_fields.json are published.
 import csv
 import json
 from collections import defaultdict
-from datetime import datetime, timedelta
+from datetime import timedelta
 from pathlib import Path
 
 import pandas as pd
@@ -18,64 +18,55 @@ SOURCES = BASE / "source_files"
 MANIFEST = json.loads((BASE / "source_manifest.json").read_text(encoding="utf-8"))
 
 
+def read_series(filename):
+    """One EIA history workbook as a clean series, oldest value first."""
+    frame = pd.read_excel(SOURCES / filename, sheet_name="Data 1", header=None, skiprows=3,
+                          usecols=[0, 1], names=["date", "value"], engine="calamine")
+    frame["date"] = pd.to_datetime(frame["date"])
+    frame["value"] = pd.to_numeric(frame["value"], errors="coerce")
+    series = frame.dropna().drop_duplicates("date").set_index("date")["value"].sort_index()
+    if series.empty:
+        raise ValueError(f"No values in {filename}")
+    return series
+
+
 def spot(filename):
-    frame = pd.read_excel(SOURCES / filename, sheet_name="Data 1", header=None)
-    values = []
-    for date, value in frame.iloc[:, :2].itertuples(index=False, name=None):
-        day = pd.to_datetime(date, errors="coerce")
-        price = pd.to_numeric(value, errors="coerce")
-        if pd.notna(day) and pd.notna(price):
-            values.append({"date": day.strftime("%Y-%m-%d"), "usd_per_barrel": round(float(price), 2)})
-    if not values:
-        raise ValueError(f"No spot prices in {filename}")
-    cutoff = (datetime.fromisoformat(values[-1]["date"]) - timedelta(days=366 * 5)).date().isoformat()
+    prices = read_series(filename)
+    values = [{"date": day.strftime("%Y-%m-%d"), "usd_per_barrel": round(float(price), 2)}
+              for day, price in prices.items()]
+    cutoff = (prices.index[-1] - timedelta(days=366 * 5)).strftime("%Y-%m-%d")
     return values[-1], [item for item in values if item["date"] >= cutoff]
 
 
 def weekly_pulse():
-    stocks = json.loads((SOURCES / "eia_weekly_stocks.json").read_text(encoding="utf-8"))
-    meta = stocks["metadata"]
-    series = [item for item in stocks["data"]["U.S."]["time_series"] if item["value"] is not None]
-    if len(series) < 2:
-        raise ValueError("EIA weekly stocks history needs two observations")
-    current, previous = series[-1], series[-2]
-    if current["date"] != meta["time_period"]["end_date"]:
-        raise ValueError("EIA stock observation date does not match metadata")
+    names = ("weekly_stocks.xls", "weekly_production.xls", "weekly_refinery_inputs.xls")
+    stocks, production, refineries = (read_series(name) for name in names)
+    week = stocks.index[-1]
+    if not week == production.index[-1] == refineries.index[-1]:
+        raise ValueError("The three EIA weekly files end in different weeks")
 
-    with (SOURCES / "eia_weekly_table1.csv").open(newline="", encoding="cp1252") as stream:
-        rows = list(csv.reader(stream))
-    supply_header = next((row for row in rows if len(row) > 3 and row[:2] == ["STUB_1", "STUB_2"]), None)
-    if not supply_header:
-        raise ValueError("EIA weekly balance sheet supply header not found")
-    week_ending = datetime.strptime(supply_header[2], "%m/%d/%y").date().isoformat()
-    if week_ending != current["date"]:
-        raise ValueError("EIA weekly stocks and balance sheet have different week endings")
-
-    def supply(label):
-        match = next((row for row in rows if len(row) > 3 and label in row[1]), None)
-        if not match:
-            raise ValueError(f"EIA weekly balance sheet missing {label}")
-        now = float(match[2].replace(",", ""))
-        prior = float(match[3].replace(",", ""))
-        return {"value_mbd": round(now / 1000, 3), "change_kbd": round(now - prior)}
+    def daily_rate(series):
+        return {"value_mbd": round(series.iloc[-1] / 1000, 3),
+                "change_kbd": round(series.iloc[-1] - series.iloc[-2])}
 
     return {
-        "week_ending": week_ending,
-        "release_date": meta["release_date"],
+        "week_ending": week.strftime("%Y-%m-%d"),
         "coverage": "United States",
         "commercial_crude_stocks": {
-            "value_mmbbl": round(current["value"] / 1000, 1),
-            "change_mmbbl": round((current["value"] - previous["value"]) / 1000, 1),
+            "value_mmbbl": round(stocks.iloc[-1] / 1000, 1),
+            "change_mmbbl": round((stocks.iloc[-1] - stocks.iloc[-2]) / 1000, 1),
         },
-        "domestic_production": supply("Domestic Production"),
-        "refinery_inputs": supply("Crude Oil Input to Refineries"),
+        "domestic_production": daily_rate(production),
+        "refinery_inputs": daily_rate(refineries),
     }
 
 
 def steo():
     book = load_workbook(SOURCES / "steo_latest.xlsx", read_only=True, data_only=True)
     last_historical = int(book["Dates"]["D7"].value)
-    index = (last_historical // 100 - 2022) * 12 + last_historical % 100 - 1
+    header = next(book["3atab"].iter_rows(min_row=3, max_row=3, values_only=True))
+    first_year = next(int(cell) for cell in header if isinstance(cell, (int, float)) and 2000 < cell < 2100)
+    index = (last_historical // 100 - first_year) * 12 + last_historical % 100 - 1
 
     def value(sheet, code):
         for row in book[sheet].iter_rows(values_only=True):
